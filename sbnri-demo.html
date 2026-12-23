@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>One Clear Case · Ratnesh Jaiswal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A product case study with a working prototype: why an NRI in Dubai starts onboarding and doesn't finish, and what I'd build.">
+<meta property="og:title" content="One Clear Case: a product case study and prototype">
+<meta property="og:description" content="Why does an NRI in Dubai start onboarding and not finish? Click through my answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#0f1b3d;--mute:#56607c;--line:#dbe1f0;--soft:#eef3fd;--blue:#1d4ed8;--deep:#1438a8;--hot:#ff6b4a;--hotbg:#ffeee9;--hottx:#b5341a;--ok:#0b7a55;--okbg:#e3f5ee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{letter-spacing:-.025em;line-height:1.06;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(29px,3.8vw,44px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit}
+.in{max-width:1200px;margin-inline:auto}
+section,.nav,footer{padding-inline:max(5vw,18px)}
+section{padding-block:clamp(56px,7vw,104px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:62ch;margin-top:16px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;padding:9px 16px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s,border-color .15s}
+button:hover:not(:disabled),.btn:hover{border-color:#9db2ea}button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:default}
+.p{background:var(--blue);border-color:var(--blue);color:#fff}.p:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:22px;min-height:60px}
+.nav b{margin-right:auto;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.nav a{text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}.nav a:hover{color:var(--blue)}
+.nav .btn{min-height:40px;color:#fff}.nav .btn:hover{color:#fff}
+/* hero */
+.hero{position:relative;background:linear-gradient(#1a45c4,#2f66ee);color:#fff;overflow:hidden;padding-block:clamp(40px,5vw,72px) 0}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,400px);gap:clamp(28px,5vw,80px);align-items:center}
+.hero .txt{padding-bottom:clamp(30px,8vw,120px)}
+.hero .lead{color:#dfe8ff}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .go .btn{color:var(--ink);border-color:#fff}.hero .go .g{background:none;color:#fff;border-color:#a9c0fb}
+.sky{position:absolute;inset:auto 0 0;width:100%;height:62%;pointer-events:none}
+.hero .side{align-self:end}
+.seg{display:flex;background:rgb(15 27 61/.35);border-radius:13px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;background:none;border:0;color:#fff}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.half{background:#fff;color:var(--ink);border:10px solid var(--ink);border-bottom:0;border-radius:40px 40px 0 0;padding:14px 18px 26px;min-height:390px;box-shadow:0 -6px 50px rgb(10 25 80/.35)}
+/* phone parts */
+.stat{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.stat i{width:78px;height:20px;border-radius:12px;background:var(--ink)}
+.sub{color:var(--mute);font-size:14.5px;margin-top:2px}
+.box{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px}
+.box p+p{margin-top:5px}.box.soft{background:var(--soft);border-color:var(--soft)}
+.box.hot{background:var(--hotbg);border-color:#ffc4b5}.box.okb{background:var(--okbg);border-color:var(--okbg)}
+.who{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:3px 11px;border-radius:20px;background:var(--soft);color:var(--deep)}
+.who.you{background:var(--hotbg);color:var(--hottx)}.who.done{background:var(--okbg);color:var(--ok)}
+.trk{list-style:none;padding:0;margin-top:14px}
+.trk li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding-bottom:13px;position:relative;color:var(--mute);font-size:16px;line-height:24px}
+.trk li:not(:last-child)::before{content:"";position:absolute;left:11px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.trk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font:700 13px/1 system-ui;position:relative}
+.trk .d{color:var(--ink)}.trk .d i{background:var(--ok);border-color:var(--ok);color:#fff}.trk .d:not(:last-child)::before{background:var(--ok)}
+.trk .n{color:var(--ink);font-weight:700}.trk .n i{border-color:var(--blue)}.trk .n i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin:15px 0 5px;display:block}
+/* problem */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+.wait button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0;font-weight:500;transform:none}
+.wait span{display:block}.wait .t{display:block;font-weight:800;font-size:27px;letter-spacing:-.02em;line-height:1.2}
+.wait .b{height:14px;border-radius:0 7px 7px 0;background:#b9cbf8;margin-top:9px;transition:background .2s}
+.wait [aria-pressed=true] .b{background:var(--blue)}
+.wait .s{color:var(--mute);margin-top:8px;font-size:16px}
+.rev{list-style:none;padding:0}
+.rev li{padding:17px 0;border-bottom:1px solid var(--line)}.rev li:first-child{padding-top:0}
+.rev b{display:block}.rev span{color:var(--mute);font-size:15px}
+.note{font-size:15px;color:var(--mute);margin-top:18px;max-width:80ch}
+/* demo */
+#demo{background:#e4ecfd}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stories button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:2px;padding:14px 18px;border-radius:16px;border:2px solid transparent}
+.stories span{font-weight:400;color:var(--mute);font-size:15.5px;line-height:1.4}
+.stories button[aria-pressed=true]{border-color:var(--blue)}
+.guide{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:13px 16px 13px 20px;margin-top:14px;scroll-margin-top:72px}
+.guide p{flex:1 1 300px;outline:0}.guide b{color:#ffb3a1}
+.guide div{display:flex;flex-wrap:wrap;gap:8px}.guide button{background:none;color:#fff;border-color:#4a5a8c}.guide .p{background:#fff;color:var(--ink);border-color:#fff}.guide .p:hover{background:#dfe8ff}
+.tabs,.guide #jump{display:none}
+.stage{display:grid;grid-template-columns:minmax(0,376px) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:22px;align-items:start}
+.phone{position:relative;border:11px solid var(--ink);border-radius:46px;background:#fff;height:720px;overflow:hidden;box-shadow:0 24px 50px rgb(15 27 61/.2);display:flex;flex-direction:column}
+.scr{padding:13px 18px 20px;overflow-y:auto;flex:1;scrollbar-width:thin}
+.push{position:absolute;left:10px;right:10px;top:9px;background:var(--ink);color:#fff;border-radius:18px;padding:11px 14px;font-size:14.5px;line-height:1.4;z-index:3;animation:drop 4.6s both;pointer-events:none}
+.push b{display:block}
+@keyframes drop{0%,100%{transform:translateY(-130%)}8%,90%{transform:none}}
+.w{width:100%;margin-top:10px}
+label.opt{display:flex;gap:11px;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 13px;margin-top:7px;cursor:pointer;font-size:16px;line-height:1.35}
+label.opt:has(:checked){border-color:var(--blue);background:var(--soft)}
+label.opt small{display:block;color:var(--mute);font-size:14px}
+input[type=radio],input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:var(--blue);margin:0}
+select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;min-height:128px;resize:vertical;font-size:16px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.doc{position:relative;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;border-radius:14px;padding:9px 10px;min-height:106px;overflow:hidden;font-size:15px;line-height:1.25;border:1px dashed #a8b6da;background:#fff;display:flex;font-weight:600;justify-content:flex-start}
+.box .who{background:#fff}.phone:has(.call),.phone:has(.call) .scr{background:var(--ink)}
+.doc svg{width:100%;height:46px;border-radius:8px;background:var(--soft)}
+.doc.ok{border-style:solid;border-color:#9fd6c2}.doc small{color:var(--mute);font-weight:500}.doc.ok small{color:var(--ok)}
+.doc.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--hot);top:8px;animation:scan .8s ease-in-out infinite alternate}
+@keyframes scan{to{top:54px}}
+.ids{display:grid;gap:8px;margin-top:10px}
+.ids div{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:8px 12px;font-size:15.5px}
+mark{background:#ffc9ba;color:inherit;border-radius:4px;padding:0 3px}
+.sig{width:100%;height:130px;border:1px dashed #8fa1d0;border-radius:12px;background:#fff;touch-action:none;display:block;margin-top:10px;cursor:crosshair}
+.call{background:var(--ink);color:#fff;margin:-13px -18px -20px;padding:13px 18px 20px;min-height:calc(100% + 33px);display:flex;flex-direction:column}
+.call .stat i{background:#2c3b6e}.call .me{align-self:flex-end;width:86px;height:112px;border-radius:14px;background:#2c3b6e;overflow:hidden}
+.call .them{flex:1;display:grid;place-items:center;text-align:center;align-content:center;gap:6px;padding:10px 0}.call .them svg{width:150px;height:150px;border-radius:50%}
+.call .cc{background:#22305c;border-radius:14px;padding:12px 14px;font-size:15px}
+/* desk */
+.desk{background:#fff;border-radius:20px;box-shadow:0 24px 50px rgb(15 27 61/.14);overflow:hidden;min-height:720px;display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-rows:auto 1fr}
+.desk .bar0{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.desk .bar0 i{width:11px;height:11px;border-radius:50%;background:#cbd5ee}.desk .bar0 span{margin-left:8px}
+.queue{border-right:1px solid var(--line);padding:12px 10px}
+.queue p{font-size:14px;color:var(--mute);padding:2px 8px 8px}
+.queue button{width:100%;display:block;text-align:left;border:0;padding:9px 10px;border-radius:11px;font-size:15px;line-height:1.35}
+.queue button[aria-pressed=true]{background:var(--soft)}.queue small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}.queue small.late{color:var(--hottx);font-weight:700}
+.case{padding:18px 22px 22px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 30px;padding:13px 0;margin-top:12px;border-block:1px solid var(--line)}
+.facts div{font-weight:700}.facts span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.do{margin-top:16px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}.row:last-child{border:0}
+.hb{display:grid;grid-template-columns:78px 1fr 58px;gap:10px;align-items:center;font-size:15px;margin:5px 0}
+.hb i{display:block;height:13px;min-width:3px;border-radius:0 6px 6px 0;background:var(--blue);transition:width .5s}.hb b{text-align:right;font-weight:600}
+.log{max-height:190px;overflow:auto;font-size:15px}.log div{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.log span{color:var(--mute)}
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.q{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q p{flex:1}.q div{display:flex;gap:8px}.q div button{flex:1}
+.q .a{background:var(--soft);border-radius:12px;padding:10px 13px;font-size:15.5px;line-height:1.42;flex:none}
+/* bets */
+#plan{background:var(--ink);color:#fff}
+#plan .lead,#plan .note{color:#bcc8ea}
+details{border-bottom:1px solid #33426f}
+summary{cursor:pointer;padding:17px 34px 17px 0;font-weight:700;font-size:19px;line-height:1.3;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:400}details[open] summary::after{content:"–"}
+details p{padding:0 30px 10px 0;color:#d5ddf5}details p:last-child{padding-bottom:20px}
+.weeks{list-style:none;padding:0}
+.weeks li{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #33426f}.weeks li:first-child{padding-top:17px}
+.weeks b{white-space:nowrap;color:#9fb9ff}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:48px;background:var(--blue);border-radius:24px;padding:clamp(22px,3.4vw,42px)}
+.goal .n{font-size:clamp(38px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+input[type=range]{width:100%;height:44px;accent-color:#fff;margin:4px 0}
+.goal small{font-size:15px;color:#dfe8ff;display:block;margin-top:8px}
+footer{padding-block:30px 44px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer p{max-width:110ch}footer p+p{margin-top:9px}
+@media(max-width:1000px){.desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.queue{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:8px 10px}.queue p{display:none}.queue button{width:auto;flex:none}}
+@media(max-width:860px){.hero .in,.two,.goal{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero .side{width:100%;max-width:400px;margin-inline:auto}
+.nav a:not(.btn){display:none}.quiz{grid-template-columns:minmax(0,1fr)}
+.stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px)}.stories button{flex:0 0 250px;scroll-snap-align:start}
+.guide #jump{display:inline-flex}.guide{padding:12px 14px}.guide button{padding:8px 13px;font-size:16px}.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1}.tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tabs i{width:9px;height:9px;border-radius:50%;background:var(--hot)}
+.stage{grid-template-columns:minmax(0,1fr);margin-top:14px}.stage>.off{display:none}.phone{width:100%;max-width:390px;margin-inline:auto;height:690px}.desk{min-height:0}.case{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.doc.scan::after{animation:none}.push{animation:still 4.6s both}@keyframes still{0%,98%{visibility:visible}100%{visibility:hidden}}}
+</style></head><body>
+<header class="nav"><div class="in"><b>One Clear Case</b><a href="#problem">Problem</a><a href="#ai">AI and people</a><a href="#plan">Plan</a><a class="btn p" href="#demo">Try the prototype</a></div></header>
+<main>
+<section class="hero"><svg class="sky" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#2458dc"><path d="M0 420V300h70v-40h60v70h50v-90h48v60h64v-110h40v130h70v-60h54v90h80v-70h66v40h90v-90h50v60h70v-40h60v80h90v-120h46v90h70v-50h60v70h80v-90h50v60h72v-30h100v230z"/></g>
+<g fill="#1b49c6"><path d="M296 420l6-170 10-12 4-80 8-10 4-70 5-6 3-68 3 68 5 6 4 70 8 10 4 80 10 12 6 170z"/><path d="M96 420c6-96 24-176 74-226 6 70 4 150-6 226z"/><path d="M170 184l3-30 3 30z"/><path d="M520 420V286l34-26v160zM574 420V250h46v170zM700 420V300h64v120zM820 420l10-150 24-22 20 22 6 150zM930 420V310h70v110zM1050 420V262h40v-22h20v180zM1180 420V300h84v120zM1310 420V270l46-24v174z"/></g>
+<path d="M0 420v-34q200-22 420-6t480-4 540-6v50z" fill="#143aa9"/></svg>
+<div class="in"><div class="txt"><h1>Why does an NRI in Dubai start onboarding and not finish?</h1>
+<p class="lead">My answer to test first: the form isn't the hard part. The wait after it is. So I built a prototype where the customer always knows who has their case and what happens next.</p>
+<div class="go"><a class="btn" href="#demo">Try the prototype</a><a class="btn g" href="#problem">See how I got here</a></div></div>
+<div class="side"><div class="seg" role="group" aria-label="Compare two waiting screens"><button id="h0" aria-pressed="false">A silent wait</button><button id="h1" aria-pressed="true">One clear case</button></div><div class="half" id="half" aria-live="polite"></div></div></div></section>
+
+<section id="problem"><div class="in"><h2>The same "Get started" button can mean two days or twenty</h2>
+<p class="lead">I read SBNRI's own KYC guide next to about 30 public app reviews. The guide gives very different waits. The reviews show how those waits feel.</p>
+<div class="two"><div><h3>What the KYC guide says</h3><div class="wait" id="wait"></div></div>
+<div><h3 style="margin-bottom:18px">What reviewers wrote after sending documents</h3><ul class="rev">
+<li><b>KYC pending nearly two months, against a promised 12 to 15 days, with no updates.</b><span>UK App Store, April</span></li>
+<li><b>Put on hold because the form wasn't filled properly.</b><span>Australia App Store, May 2025</span></li>
+<li><b>A wrong surname, 4 or 5 calls, and being sent back and forth between SBNRI and the KRA.</b><span>UAE App Store, August 2025</span></li>
+<li><b>Documents sent, account never opened, emails unanswered.</b><span>US App Store, February 2024</span></li></ul></div></div>
+<p class="note">Reviews are in my words. Most ratings are good, 4.2 to 4.6 in the stores I checked, so these show what a failure feels like, not how often it happens. SBNRI also added a KYC status dashboard in April 2026, and this idea builds on it. A KRA is the agency that keeps India's investor KYC records.</p></div></section>
+
+<section id="demo"><div class="in"><h2>Try it from both sides</h2>
+<p class="lead">The customer's phone and the operations desk share one case. Act on one and watch the other change. Pick a story and click through it, or let it play.</p>
+<div class="stories" id="stories"></div>
+<div class="guide" id="guide"><p id="hint" tabindex="-1" aria-live="polite"></p><div><button id="jump" class="p"></button><button id="play" class="p"></button><button id="back">Undo</button><button id="reset">Restart</button></div></div>
+<div class="tabs"><button id="tabC"></button><button id="tabT"></button></div>
+<div class="stage"><div class="phone" id="phone" role="region" aria-label="Customer's phone"></div><div class="desk" id="desk" role="region" aria-label="Operations desk"></div></div>
+<p class="note">Everyone here is made up, the days are examples, and the AI checks are scripted. Nothing you draw or type leaves this page.</p></div></section>
+
+<section id="ai"><div class="in"><h2>Which work should AI run?</h2>
+<p class="lead">Choose for each task, then see what I'd do and why.</p><div class="quiz" id="quiz"></div></div></section>
+
+<section id="plan"><div class="in"><h2>I could be wrong, so the plan starts with checking</h2>
+<p class="lead">I can't see SBNRI's funnel. These are five bets, in the order I'd check them, and 90 days to find out.</p>
+<div class="two"><div id="bets"></div><ol class="weeks">
+<li><b>Weeks 1–3</b><span>Speak to 20 NRIs who stopped, 10 of them in the UAE. Read 100 stuck cases. Time every step.</span></li>
+<li><b>Weeks 4–6</b><span>Run 50 live cases by hand: one owner, one next step, one promised date. Test the AI check on old cases.</span></li>
+<li><b>Weeks 7–10</b><span>Build the honest start, the document check and the case screen. Release to half of new applicants.</span></li>
+<li><b>Weeks 11–13</b><span>Decide: scale, fix or stop. If it works, take the same idea to redemptions.</span></li></ol></div>
+<div class="goal"><div><h3>What "this worked" looks like</h3><p class="n" style="margin-top:12px">20% more</p><p style="margin-top:8px">people ready to invest within 10 working days of starting KYC, compared with the group that didn't get it.</p><small>A proposed goal, to confirm after week 3. KYC errors, wrong AI flags and complaints must not rise.</small></div>
+<div><label for="more"><h3>If <span id="mn">100</span> more people finish</h3></label><input type="range" id="more" min="10" max="1000" step="10" value="100"><p class="n" id="cr"></p><p style="margin-top:8px">in assets, if they invest like today's customers.</p><small>My own division of SBNRI's public figures: ₹500 crore+ across 12,000+ investors, about ₹4 lakh each.</small></div></div></div></section>
+
+</main>
+<footer><div class="in"><p><b>An independent case study by Ratnesh Jaiswal.</b> The prototype is a concept, not an official SBNRI product.</p>
+<p>Sources, checked December 2026: SBNRI's website and 2025 KYC guide (times may have changed), App Store and Google Play pages, published summaries of SEBI's circular of 4 November 2026, FATF's October 2026 list, and the Cybernews VPN report in Khaleej Times. This is a product view, not legal advice.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stat='<div class="stat" aria-hidden="true"><span>8:04</span><i></i><span>5G</span></div>';
+const steps=(L,i)=>'<ol class="trk">'+L.map((x,n)=>`<li class="${n<i?'d':n===i?'n':''}"><i aria-hidden="true">${n<i?'✓':''}</i><span>${x}</span></li>`).join('')+'</ol>';
+
+/* ---------- hero, waits, quiz, bets, slider ---------- */
+const hero=n=>{$('h0').setAttribute('aria-pressed',!n);$('h1').setAttribute('aria-pressed',!!n);
+$('half').innerHTML=stat+(n?`<h3>Your KYC</h3><p class="sub">Day 9</p><div class="box hot"><span class="who you">With you</span><p style="margin-top:7px"><b>Please sign once more.</b> Your signature looks different from your passport. It takes a minute.</p></div>${steps(['Documents','Name match','Live video check','KRA approval'],3)}<p class="sub">Next update by day 10, from Neha</p>`
+:`<h3>Your KYC</h3><p class="sub">Day 9</p><div class="box" style="text-align:center;padding:46px 20px"><p><b>Under process</b></p><p class="sub">We will notify you.</p></div><p class="sub" style="margin-top:18px">Who has it? What is wrong? When will it move? The customer can't tell, and in a money app silence looks like fraud.</p>`)};
+$('h0').onclick=()=>hero(0);$('h1').onclick=()=>hero(1);hero(1);
+
+const W=[['24–48 working hours','NRI KYC is already done',9,'Only a few details are needed. The customer can invest almost straight away.'],['3–4 working days','Resident KYC, with Aadhaar linked to an Indian mobile',18,'The same change as the slow route, but an OTP to an Indian number speeds it up.'],['15–20 working days','Resident KYC, no such link',94,'This is the group I worry about. They pressed the same button and may not know they are on the slow route.']];
+let ws=2;const waits=()=>{$('wait').innerHTML=W.map((x,i)=>`<button id="w${i}" aria-pressed="${i===ws}"><span>${x[1]}</span><span class="t">${x[0]}</span><span class="b" style="width:${x[2]}%"></span>${i===ws?`<span class="s">${x[3]}</span>`:''}</button>`).join('')};
+$('wait').onclick=e=>{const b=e.target.closest('button');if(b){ws=+b.id[1];waits();$('w'+ws).focus()}};waits();
+
+const Q=[['Compare names across PAN, passport and bank proof','ai','Fast and repetitive. A small mismatch caught now can save a hold later.'],['Decide if two different names are the same person','me','It affects identity and compliance, so someone must be accountable for the answer.'],['Answer "where is my KYC?" at 11 pm','ai','The answer is already in the case. Nobody should wait until morning for it.'],['Run the live video check','me','SEBI requires an authorised person on the call.'],['Write the first draft of "what went wrong"','ai','AI turns a KRA reason into plain words. A person checks it before it goes.'],['Reply to someone who is angry or scared about their money','me','They need to be heard and helped by a person who can act.']];
+const qa=Q.map(()=>'');const quiz=()=>{$('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><p><b>${q[0]}</b></p><div><button id="q${i}ai" class="${qa[i]==='ai'?'p':''}" aria-pressed="${qa[i]==='ai'}">AI</button><button id="q${i}me" class="${qa[i]==='me'?'p':''}" aria-pressed="${qa[i]==='me'}">A person</button></div>${qa[i]?`<p class="a"><b>${qa[i]===q[1]?'I agree.':q[1]==='ai'?"I'd let AI do it.":"I'd keep a person here."}</b> ${q[2]}</p>`:''}</div>`).join('')};
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(b){qa[+b.id[1]]=b.id.slice(2);quiz();$(b.id).focus()}};quiz();
+
+$('bets').innerHTML=[['The case stalls after documents are sent','It was the most repeated complaint in the reviews I read.','Count the days each case spends with the customer, SBNRI and the KRA.'],['The wait is a surprise','Some people wait two days, others up to 20, and may not know which they are.','Compare drop-off before and after showing the real time.'],['Address proof is hard in Dubai','Someone in shared or company housing may have no bill in their own name. This one is my assumption.','Look at rejected documents by type for UAE users, and make 10 calls.'],['The live video check fails','The rules need VPNs blocked, and the UAE had the highest VPN adoption in the 2025 Cybernews report.','Log failed video checks by reason. Check the connection before booking.'],["They don't trust it yet",'Reviewers questioned signing on blank paper, and one asked about a link to SBI.','Measure exits on the signature screen, and test one line that says why it is needed.']].map((b,i)=>`<details${i?'':' open'}><summary>${b[0]}</summary><p>${b[1]}</p><p><b>How I'd check:</b> ${b[2]}</p></details>`).join('');
+const calc=()=>{const n=+$('more').value,c=n*500/12000;$('mn').textContent=n.toLocaleString('en-IN');$('cr').textContent='About ₹'+(c<10?Math.round(c*10)/10:Math.round(c))+' crore'};
+$('more').oninput=calc;calc();
+
+/* ---------- prototype ---------- */
+// z: local winter offset from UTC. s: local hours that also work for a team in India (UTC+5:30).
+const C={UAE:{n:'UAE',city:'Dubai',z:4,s:[13,19,20]},UK:{n:'United Kingdom',city:'London',z:0,s:[8,13,16]},US:{n:'United States',city:'San Jose',z:-8,s:[7,8,20]},SG:{n:'Singapore',city:'Singapore',z:8,s:[12,19,21]},KW:{n:'Kuwait',city:'Kuwait City',z:3,s:[12,18,19]}};
+const R={nri:['My NRI KYC is already done','24–48 working hours','NRI KYC done'],aad:['Resident KYC, Aadhaar linked to an Indian mobile','3–4 working days','Resident KYC, Aadhaar linked'],res:['Resident KYC, no Aadhaar link','15–20 working days','Resident KYC, no Aadhaar link'],none:["I've never done KYC, or I'm not sure",'','KYC not known']};
+const D={pan:'PAN card',pass:'Passport',addr:'Address proof',bank:'NRE or NRO bank proof',sign:'Signature',nom:'Nominee details'};
+const ART={pan:'<rect x="24" y="10" width="92" height="46" rx="5" fill="#8fb0ff"/><rect x="32" y="20" width="18" height="22" rx="2" fill="#fff"/><path d="M58 24h46M58 33h34M58 42h40" stroke="#fff" stroke-width="4"/>',pass:'<rect x="46" y="5" width="48" height="56" rx="5" fill="#1d4ed8"/><circle cx="70" cy="28" r="10" fill="none" stroke="#cfdcff" stroke-width="3"/><path d="M58 48h24" stroke="#cfdcff" stroke-width="4"/>',addr:'<path d="M40 34l30-24 30 24v26H40z" fill="#8fb0ff"/><rect x="62" y="40" width="16" height="20" fill="#fff"/>',bank:'<path d="M36 26l34-18 34 18z" fill="#1d4ed8"/><path d="M46 30v22M62 30v22M78 30v22M94 30v22" stroke="#8fb0ff" stroke-width="7"/><path d="M36 57h68" stroke="#1d4ed8" stroke-width="6"/>',sign:'<path d="M30 44c14-34 22-26 16-4s10-22 18-10 0 18 12 6 12-10 34 2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>',nom:'<circle cx="56" cy="24" r="11" fill="#1d4ed8"/><path d="M36 58c0-26 40-26 40 0z" fill="#1d4ed8"/><circle cx="90" cy="30" r="8" fill="#8fb0ff"/><path d="M76 58c0-20 30-20 30 0z" fill="#8fb0ff"/>'};
+const FACE='<svg viewBox="0 0 150 150" aria-hidden="true"><rect width="150" height="150" fill="#4c72e0"/><path d="M22 150c0-60 106-60 106 0z" fill="#ff8f75"/><path d="M43 66c0-46 64-46 64 0v36H43z" fill="#1a1330"/><rect x="65" y="84" width="20" height="24" fill="#b87449"/><ellipse cx="75" cy="68" rx="23" ry="28" fill="#cf8a5b"/><path d="M50 62c6-26 44-26 50 0-18-2-30-8-34-14-2 8-8 12-16 14z" fill="#1a1330"/><path d="M66 80q9 7 18 0" stroke="#7a3f22" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const ME='<svg viewBox="0 0 86 112" aria-hidden="true"><rect width="86" height="112" fill="#39508f"/><path d="M8 112c0-44 70-44 70 0z" fill="#dfe8ff"/><rect x="36" y="60" width="14" height="18" fill="#a5653c"/><ellipse cx="43" cy="48" rx="17" ry="21" fill="#bd7a4c"/><path d="M25 46c-3-30 39-30 36 0-6-10-26-12-36 0z" fill="#120d22"/></svg>';
+const STORY={hold:['A KYC that gets stuck','Dubai, slow route. Two names, a VPN, a late KRA and a hold.','UAE','res'],nri:['The two-day route','London, NRI KYC already done. Short list, quick finish.','UK','nri'],kw:['A country we must check','Kuwait. Stop before anyone uploads a document.','KW','res']};
+const CHECK=['Face matches the passport photo','Location matches the form','Original passport shown on camera'];
+// Other sample cases on the desk: name, city, owner, note, overdue
+const OTHER=[['Meera S.','London','KRA','The KRA has had this for 4 days. The promised update was due yesterday.',1],['Vikram R.','San Jose','Customer','Asked for a clearer passport photo. They opened the message today.',0],['Fatima K.','Singapore','SBNRI','Documents are clean. Video check is booked for tomorrow.',0]];
+const DRAFT="Hi Arjun, the KRA paused your KYC because the signature on your form looks different from the one on your passport. Please sign once more, the way you signed your passport. It takes about a minute, and you don't need to send anything else.";
+const fresh=k=>({story:k,st:'start',c:STORY[k][2],route:STORY[k][3],docs:{},scan:'',bad:0,fix:'',vpn:true,chk:'',slot:null,tick:[],day:1,due:0,late:0,held:0,w:{you:0,sbnri:0,kra:0},log:[],msg:'',tab:'C',sel:0,sent:[],push:null});
+let S=fresh('hold'),H=[],timer=0,playing=0,scanT=0,pushT=0;
+const need=()=>S.route==='nri'?['bank','sign','nom']:['pan','pass','addr','bank'];
+const missing=()=>need().filter(k=>!S.docs[k]);
+const OWN={start:'you',country:'sbnri',closed:'done',docs:'you',name:'you',review:'sbnri',video:'you',call:'sbnri',kra:'kra',draft:'sbnri',hold:'you',resend:'sbnri',ready:'done'};
+const NAME={you:'Customer',sbnri:'SBNRI',kra:'KRA',done:'Closed'};
+const t12=h=>{h=(h+24)%24;return `${Math.floor(h)%12||12}:${h%1?'30':'00'} ${h<12?'am':'pm'}`};
+const loc=h=>`${t12(h)} ${C[S.c].city} time`,ist=h=>{const i=h-C[S.c].z+5.5;return t12(i)+' in India'+(i>=24?', next day':'')};
+const say=(w,x)=>S.log.unshift([S.day,w,x]);
+const wait=(o,n)=>{S.w[o]+=n;S.day+=n};
+const go=(st,due)=>{S.st=st;S.late=0;S.due=due?S.day+due:0;S.sel=0};
+const ping=(t,x)=>{S.push=[t,x]};
+const A={
+begin(){say('Customer','Started a case from '+C[S.c].n);if(S.c==='KW'){go('country',1);say('AI','This country needs a compliance answer. Paused before any upload.')}else go('docs')},
+allow(){wait('sbnri',1);say('Neha','Compliance confirmed the online route');go('docs');ping('You can start now','Online KYC is open for you. Add your documents.')},
+deny(){wait('sbnri',1);say('Neha','Online route not available. Shared the existing process.');go('closed');ping('An answer about Kuwait','Online KYC is not available yet. Here is what you can do.')},
+doc(k){S.scan=k},
+scanned(){const k=S.scan;S.scan='';if(k==='flat'){S.bad=1;say('AI',"Bill is in another person's name. Told the customer straight away.");return}
+ S.docs[k]=1;say('AI',D[k]+' is readable');if(missing().length)return;
+ if(S.route==='nri'){go('review',1);say('AI','All documents in. Sent to Neha.')}else{go('name');say('AI','PAN and passport names are different. Asked the customer.')}},
+same(){S.fix='same';wait('you',1);say('Customer','Said both names are theirs');go('review',1)},
+panfix(){S.fix='pan';wait('you',1);say('Customer','Asked for help to correct the PAN');go('review',5)},
+approve(){if(S.route==='nri'){wait('sbnri',1);say('Neha','Checked and approved');go('ready');ping("You're ready to invest",'Your KYC is complete.');return}
+ if(S.fix==='pan'){wait('sbnri',5);say('Neha','PAN corrected. Names now match.')}else{wait('sbnri',1);say('Neha','Confirmed it is the same person')}
+ go('video');ping('Names confirmed','Next, book a 5-minute video check.')},
+check(){S.chk=S.vpn?'bad':'ok';say('AI',S.vpn?'VPN found before booking. Asked the customer to turn it off.':'Connection is fine')},
+book(){say('Customer','Booked the video check for '+loc(S.slot));wait('you',1);go('call')},
+called(){say('Neha','Finished the live video check');say('SBNRI','Sent the KYC to the KRA');go('kra',3);ping('Video check done','Your case is now with the KRA. Next update in 3 days.')},
+accept(){wait('kra',2);say('KRA','Accepted the KYC');go('ready');ping("You're ready to invest",'Your KYC is complete.')},
+holdit(){wait('kra',2);S.held=1;S.msg=DRAFT;say('KRA','Put the KYC on hold: signature mismatch');go('draft',1);say('AI','Drafted a message for Neha to check')},
+pass(){wait('kra',Math.max(1,S.due-S.day));S.due=S.day+2;S.late++;say('SBNRI','Promised date passed. Updated the customer first.');ping('Still with the KRA',"It's taking longer than we said. Your documents are safe.")},
+send(){say('Neha','Checked the message and sent it');go('hold');ping('One thing to fix','Please sign once more. It takes a minute.')},
+sign(){wait('you',1);say('Customer','Signed again');go('resend',1)},
+resend(){wait('sbnri',1);say('Neha','Checked the signature and sent it back to the KRA');go('kra',3);ping('Signature looks right','Your case is back with the KRA.')},
+other(i){S.sent[i]=1}
+};
+const hint=()=>{const n=S.route==='nri';switch(S.st){
+case'start':return['C','Read the waiting time before you start. It changes with the KYC status.'];
+case'country':return['T','Compliance has to answer first. Choose an answer.'];
+case'closed':return['C','The case ended early, before the customer spent time on documents.'];
+case'docs':return['C',n?'NRI KYC is done, so the list is short. Tap each card.':missing().includes('addr')&&!S.bad?"Tap each card to scan it. For the address, try the flatmate's bill first.":'Tap the cards that are left.'];
+case'name':return['C','AI found two different names. Answer as the customer.'];
+case'review':return['T',n?'AI found no problem. A person still approves it.':'AI can point this out. A person has to decide.'];
+case'video':return['C',S.chk==='ok'?'Pick a time that works in both countries.':S.chk==='bad'?'Turn off the VPN switch and check again.':'Check the connection before booking. The VPN is on.'];
+case'call':return['T','You are on the call. Tick each check, then finish.'];
+case'kra':return['T',S.late||S.held?'The case is with the KRA. Choose what happens next.':'Let the promised date pass, and watch the phone.'];
+case'draft':return['T','AI wrote a draft. Edit it if you like, then send it.'];
+case'hold':return['C','One task, not the whole form again. Sign in the box.'];
+case'resend':return['T','Compare the new signature, then send it back.'];
+default:return['T','Done. The bars show where the case waited. That is what I would fix next.']}};
+const btn=(a,t,c='',x='')=>`<button id="b-${a}${x}" data-a="${a}" data-x="${x}" class="${c}">${t}</button>`;
+const head=(h,p)=>`<h3>${h}</h3><p class="sub">${p}</p>`;
+const id=()=>`Arjun M. · ${C[S.c].city} · Day ${S.day}`;
+const card=(o,b,x,c)=>`<div class="box ${c||(o==='you'?'hot':'soft')}"><span class="who ${o}">${o==='you'?'With you':o==='done'?'Complete':'With '+(o==='kra'?'the KRA':'SBNRI')}</span><p style="margin-top:7px"><b>${b}</b></p>${x?`<p>${x}</p>`:''}</div>`;
+const track=()=>{const L=S.route==='nri'?['Documents','SBNRI check','Ready to invest']:['Documents','Name match','Live video check','KRA approval','Ready to invest'];
+const i={country:0,docs:0,name:1,review:1,video:2,call:2,kra:3,draft:3,hold:3,resend:3,ready:9}[S.st];return steps(L,i)};
+const next=()=>`<div class="box"><p class="sub">Next update</p><p><b>By day ${S.due}, from Neha.</b> Even if nothing has changed.</p></div>`;
+const dcard=(k,t,s,ok)=>`<button class="doc ${ok?'ok':''} ${S.scan===k?'scan':''}" id="b-doc${k}" data-a="doc" data-x="${k}"${ok||S.scan?' disabled style="opacity:1"':''}><svg viewBox="0 0 140 66" aria-hidden="true">${ART[k]||ART.addr}</svg><span>${t}<small style="display:block">${S.scan===k?'Checking…':ok?'✓ Looks fine':s}</small></span></button>`;
+const P={
+start(){const r=R[S.route];return head('Invest in India from abroad','First, how long it will take for you')+`<label class="lab" for="country">Where do you live?</label><select id="country">${Object.entries(C).map(([k,v])=>`<option value="${k}"${k===S.c?' selected':''}>${v.n}</option>`).join('')}</select><span class="lab">Your KYC today</span>`+Object.entries(R).map(([k,v])=>`<label class="opt"><input type="radio" name="route" id="r-${k}" value="${k}"${k===S.route?' checked':''}><span>${v[0]}</span></label>`).join('')+
+`<div class="box soft">${S.c==='KW'?"<p><b>We need to check Kuwait first</b></p><p>We'll confirm online KYC is allowed before you upload anything.</p>":r[1]?`<p class="sub">Usually takes</p><p style="font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.2">${r[1]}</p>`:"<p><b>We'll check your PAN first</b></p><p>You'll see a real time before you upload the rest.</p>"}</div>`+btn('begin','Start my case','p w')},
+country:()=>head('Your KYC',id())+card('sbnri','Nothing for you to do',"We're checking if online KYC is allowed from Kuwait. Please don't send documents yet.")+track()+next(),
+closed:()=>head('Your KYC',id())+card('done',"Online KYC isn't available from Kuwait yet",'You can still use the existing process, and Neha will explain the steps. You have not uploaded or paid anything.','soft').replace('Complete','Closed early'),
+docs(){return head('Add your documents',id())+'<div class="docs">'+need().filter(k=>k!=='addr'||S.docs.addr).map(k=>dcard(k,D[k],'Tap to scan',S.docs[k])).join('')+'</div>'+(missing().includes('addr')?(S.bad?`<div class="box hot"><p><b>This bill is in your flatmate's name</b></p><p>The KRA is likely to reject it. Use something in your name that shows your ${C[S.c].city} address.</p></div>`:'')+`<span class="lab">Address proof, in your own name</span><div class="docs" style="margin-top:0">${S.bad?'':dcard('flat','Electricity bill',"Flatmate's name")}${dcard('addr','Bank statement','My name')}</div>`:'')},
+name:()=>head('Your KYC',id())+`<div class="box hot"><span class="who you" style="background:#fff">With you</span><p style="margin-top:7px"><b>Which name is right?</b></p><div class="ids"><div><span>PAN</span><b>Arjun Mehta</b></div><div><span>Passport</span><b>Arjun <mark>Kumar</mark> Mehta</b></div></div></div>`+btn('same','Both are me','p w')+btn('panfix','My PAN is wrong, help me fix it','w')+'<p class="sub" style="margin-top:12px">Different names are a common reason for rejection. Answering now can save you a wait later.</p>'+track(),
+review:()=>head('Your KYC',id())+card('sbnri','Nothing for you to do',S.route==='nri'?'Neha is checking your documents.':S.fix==='pan'?'Neha is helping you correct your PAN.':'Neha is confirming that both names are yours.')+track()+next(),
+video(){return head('Book your video check',id())+`<p style="margin-top:12px">A 5-minute live call. Keep your passport with you.</p><label class="opt"><input type="checkbox" id="vpn" role="switch"${S.vpn?' checked':''}><span>VPN is ${S.vpn?'on':'off'}<small>Demo switch</small></span></label>`+btn('check',S.chk==='bad'?'Check again':'Check my connection',(S.chk==='ok'?'':'p')+' w')+(S.chk==='bad'?'<div class="box hot"><p><b>Please turn off your VPN</b></p><p>Your location has to match the country on your form. Better to know now than during the call.</p></div>':'')+(S.chk==='ok'?'<div class="box okb"><p><b>✓ Connection is fine</b></p></div><span class="lab">Pick a time for tomorrow</span>'+C[S.c].s.map(h=>`<label class="opt"><input type="radio" name="slot" id="s-${h}" value="${h}"${S.slot===h?' checked':''}><span>${loc(h)}<small>${ist(h)}</small></span></label>`).join('')+`<button id="b-book" data-a="book" class="p w"${S.slot===null?' disabled':''}>Book this time</button>`:'')},
+call:()=>`<div class="call">${stat}<div class="me">${ME}</div><div class="them">${FACE}<p><b>Neha from SBNRI</b></p><p style="color:#bcc8ea">Live video check, ${loc(S.slot)}</p></div><div class="cc">"${['Hi Arjun. Please look at the camera and turn your head to the left.','Thank you. I can see you are in '+C[S.c].city+'. That matches your form.','Now please hold up your passport next to your face.',"That's all I need. Your case goes to the KRA today."][S.tick.filter(Boolean).length]}"</div></div>`,
+kra:()=>head('Your KYC',id())+card('kra','Nothing for you to do',"The KRA keeps India's KYC records. SBNRI has sent them your case and is following up.")+(S.late?`<div class="box"><p class="sub">Neha, day ${S.day}</p><p>Still with the KRA. This is taking longer than we said, and I'm sorry. Your documents are safe, and I've asked them again.</p></div>`:'')+track()+next(),
+draft:()=>head('Your KYC',id())+card('sbnri','Nothing for you to do yet','The KRA has asked a question. Neha is checking what it needs from you.')+track()+next(),
+hold:()=>head('Your KYC',id())+`<div class="box hot"><span class="who you" style="background:#fff">With you</span><p style="margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px">${esc(S.msg)}</p></div><canvas class="sig" id="sig" aria-label="Sign here with your finger or mouse"></canvas><div style="display:flex;gap:8px;margin-top:10px"><button id="sample" style="flex:1">Use sample</button><button id="b-sign" data-a="sign" class="p" style="flex:1" disabled>Send</button></div>`,
+resend:()=>head('Your KYC',id())+card('sbnri','Nothing for you to do','Thank you. Neha is checking your signature before it goes back to the KRA.')+track()+next(),
+ready:()=>head("You're ready to invest",id())+card('done','KYC complete',`It took ${S.day-1} ${S.day===2?'day':'days'}. You haven't paid anything yet. When you invest, your money goes straight to the fund house.`,'okb')+track()
+};
+const SIG='<svg viewBox="20 4 100 52" style="width:150px;height:78px;background:var(--soft);border-radius:10px" aria-hidden="true">'+ART.sign+'</svg>';
+const T={
+start:()=>`<p>The case opens here when the customer starts. Four rules guide it:</p><div style="margin-top:8px">${[['Tell the truth at the start','Real waiting time'],['Catch mistakes early','While they are in the app'],['Show who has it','With a date for the next update'],['Ask for one fix','Never the whole form again']].map(x=>`<div class="row"><b>${x[0]}</b><span style="color:var(--mute);text-align:right">${x[1]}</span></div>`).join('')}</div>`,
+country:()=>`<p>FATF has Kuwait under increased monitoring, and SEBI's rule isn't clear on such countries. AI stopped the case here and asked for a person.</p><div class="acts">${btn('allow','Compliance says yes','p')}${btn('deny','Compliance says no')}</div>`,
+closed:()=>'<p>Closed early. The customer has the steps for the existing process.</p>',
+docs:()=>`<p>Waiting for: <b>${missing().map(k=>D[k]).join(', ')}</b></p>`,
+name:()=>'<p>AI found two different names and asked the customer. Nothing for the team to do yet.</p>',
+review:()=>S.route==='nri'?`<p>AI found nothing wrong. A person approves every case.</p><div class="acts">${btn('approve','Approve','p')}</div>`:`<div class="row"><span>PAN</span><b>Arjun Mehta</b></div><div class="row"><span>Passport</span><b>Arjun <mark>Kumar</mark> Mehta</b></div><div class="row"><span>Date of birth</span><b>Same on both</b></div><div class="row"><span>Customer says</span><b>${S.fix==='pan'?'PAN is wrong':'Both are me'}</b></div><div class="acts">${btn('approve',S.fix==='pan'?'PAN correction is done':'Yes, same person','p')}</div>`,
+video:()=>"<p>Waiting for the customer to book. The connection is checked first, so the live call isn't wasted.</p>",
+call:()=>`<p>On the call now, ${ist(S.slot)}. AI can't do this step.</p>${CHECK.map((c,i)=>`<label class="opt"><input type="checkbox" name="tick" id="k-${i}" value="${i}"${S.tick[i]?' checked':''}><span>${c}</span></label>`).join('')}<div class="acts"><button id="b-called" data-a="called" class="p"${S.tick.filter(Boolean).length<3?' disabled':''}>Finish and send to KRA</button></div>`,
+kra:()=>`<p>SBNRI can't control the KRA's speed. It can control what the customer hears.</p><div class="acts">${btn('pass','Promised date passes',S.late||S.held?'':'p')}${S.held?'':btn('holdit','KRA puts it on hold')}${btn('accept','KRA accepts',S.late||S.held?'p':'')}</div>`,
+draft:()=>`<p><b>KRA reason:</b> signature mismatch</p><label class="lab" for="msg">AI draft for the customer</label><textarea id="msg" maxlength="500">${esc(S.msg)}</textarea><div class="acts"><button id="b-send" data-a="send" class="p"${S.msg.trim()?'':' disabled'}>Send to customer</button></div>`,
+hold:()=>'<p>Message sent. Waiting for the new signature.</p>',
+resend:()=>`<div style="display:flex;flex-wrap:wrap;gap:16px"><div>${SIG}<p class="sub">Passport</p></div><div>${SIG}<p class="sub">New signature (sample)</p></div></div><div class="acts">${btn('resend','They match, send to KRA','p')}</div>`,
+ready:()=>'<p><b>Closed. The customer can invest.</b></p>'
+};
+const deskHTML=()=>{const o=OWN[S.st],late=OTHER.map((x,i)=>x[4]&&!S.sent[i]);
+const q=`<div class="queue"><p>Open cases</p><button id="c0" data-c="0" aria-pressed="${!S.sel}">Arjun M.<small>${S.st==='start'?'Not started':o==='done'?'Closed':'With '+NAME[o]}</small></button>${OTHER.map((x,i)=>`<button id="c${i+1}" data-c="${i+1}" aria-pressed="${S.sel===i+1}">${x[0]}<small class="${late[i]?'late':''}">${late[i]?'Update overdue':'With '+x[2]}</small></button>`).join('')}</div>`;
+const bar='<div class="bar0"><i></i><i></i><i></i><span>Operations desk</span></div>';
+if(S.sel){const i=S.sel-1,x=OTHER[i];return bar+q+`<div class="case">${head(x[0],x[1])}<div class="facts"><div><span>Who has it</span>${x[2]}</div><div><span>Update</span>${late[i]?'Overdue':S.sent[i]?'Sent just now':'On time'}</div></div><div class="do"><p>${x[3]}</p>${late[i]?`<div class="acts">${btn('other','Send "still waiting" update','p',i)}</div>`:S.sent[i]?'<div class="box okb"><p><b>✓ Update sent.</b> The clock starts again.</p></div>':''}</div><div class="acts" style="margin-top:22px"><button data-c="0" id="cb">Back to Arjun's case</button></div></div>`}
+if(S.st==='start')return bar+q+`<div class="case">${head('Arjun M.','No case yet')}<div class="do">${T.start()}</div></div>`;
+const m=Math.max(1,...Object.values(S.w));
+return bar+q+`<div class="case">${head('Arjun M.',C[S.c].n+' · '+R[S.route][2])}<div class="facts"><div><span>Who has it</span><b class="who ${o}">${NAME[o]}</b></div><div><span>Day</span>${S.day}</div><div><span>Next update due</span>${S.due?'Day '+S.due:'None'}</div></div><div class="do">${T[S.st]()}</div><span class="lab" style="margin-top:22px">Where this case has waited</span>${['you','sbnri','kra'].map(k=>`<div class="hb"><span>${NAME[k]}</span><span><i style="width:${S.w[k]/m*100}%"></i></span><b>${S.w[k]} ${S.w[k]===1?'day':'days'}</b></div>`).join('')}<span class="lab" style="margin-top:18px">What happened</span><div class="log" tabindex="0" role="region" aria-label="What happened">${S.log.map(l=>`<div><span>Day ${l[0]}</span><p><b>${l[1]}:</b> ${esc(l[2])}</p></div>`).join('')}</div></div>`};
+let drawn='';
+const draw=()=>{const h=hint(),f=document.activeElement,fid=f&&f.closest('#demo')?f.id:'';
+$('stories').innerHTML=Object.entries(STORY).map(([k,v])=>`<button id="st-${k}" data-story="${k}" aria-pressed="${S.story===k}">${v[0]}<span>${v[1]}</span></button>`).join('');
+$('hint').innerHTML=`<b>${h[0]==='C'?'On the phone:':'On the desk:'}</b> ${h[1]}`;
+$('back').disabled=!H.length;$('play').textContent=playing?'Pause':S.st==='ready'||S.st==='closed'?'Play again':'Play the story';
+$('jump').hidden=S.tab===h[0];$('jump').textContent=h[0]==='C'?'Go to phone':'Go to desk';$('jump').dataset.t=h[0];
+for(const [k,n,b] of [['C','Phone','tabC'],['T','Desk','tabT']]){$(b).innerHTML=n+(h[0]===k&&S.tab!==k?'<i></i>':'');$(b).setAttribute('aria-pressed',S.tab===k)}
+$('phone').classList.toggle('off',S.tab!=='C');$('desk').classList.toggle('off',S.tab!=='T');
+const old=$('phone').querySelector('.scr'),top=drawn===S.st&&old?old.scrollTop:0;
+const keep=$('phone').querySelector('.push');
+$('phone').innerHTML=`<div class="scr">${(S.st==='call'?'':stat)+P[S.st]()}</div>`;$('phone').firstChild.scrollTop=top;drawn=S.st;
+if(S.push){clearTimeout(pushT);const d=document.createElement('div');d.className='push';d.setAttribute('role','status');d.innerHTML=`<b>${S.push[0]}</b>${S.push[1]}`;$('phone').append(d);S.push=null;pushT=setTimeout(()=>d.remove(),4600)}else if(keep)$('phone').append(keep);
+$('desk').innerHTML=deskHTML();
+if(S.st==='hold')pad();
+if(fid){const e=$(fid);if(e&&!e.disabled)e.focus({preventScroll:true});else $('hint').focus({preventScroll:true})}};
+const pad=()=>{const c=$('sig'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=(r.width||300)*d;c.height=(r.height||130)*d;const x=c.getContext('2d');x.scale(d,d);x.lineWidth=2.6;x.lineCap=x.lineJoin='round';x.strokeStyle='#1d4ed8';let on=0,n=0;
+const at=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+c.onpointerdown=e=>{stop();on=1;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...at(e));e.preventDefault()};
+c.onpointermove=e=>{if(!on)return;x.lineTo(...at(e));x.stroke();if(++n>5)$('b-sign').disabled=false};
+c.onpointerup=c.onpointercancel=()=>{on=0};
+$('sample').onclick=()=>{x.clearRect(0,0,999,999);x.save();x.translate(20,0);x.scale(1.9,1.9);x.lineWidth=1.6;x.stroke(new Path2D('M30 44c14-34 22-26 16-4s10-22 18-10 0 18 12 6 12-10 34 2'));x.restore();$('b-sign').disabled=false}};
+const save=()=>{H.push(JSON.stringify({...S,scan:'',push:null}));if(H.length>80)H.shift()};
+const act=(a,x)=>{const was=S.st;if(a==='doc'){if(S.scan)return;save();A.doc(x);draw();scanT=setTimeout(()=>{A.scanned();after(was)},950);return}save();A[a](x);after(was)};
+const after=was=>{draw();if(!playing&&S.st!==was&&matchMedia('(max-width:860px)').matches)$('guide').scrollIntoView()};
+const stop=()=>{if(playing){playing=0;clearTimeout(timer);$('play').textContent='Play the story'}};
+const load=k=>{stop();clearTimeout(scanT);S=fresh(k);H=[];draw()};
+// One automatic step. Returns false when the story is over.
+const step=()=>{if(S.scan)return true;S.tab=hint()[0];S.sel=0;const s=S.st;
+if(s==='ready'||s==='closed')return false;
+if(s==='docs'){const m=missing();act('doc',m[0]==='addr'&&!S.bad?'flat':m[0])}
+else if(s==='video'){if(S.chk==='')act('check');else if(S.chk==='bad'){save();S.vpn=false;S.chk='';A.check();draw()}else if(S.slot===null){save();S.slot=C[S.c].s[2];draw()}else act('book')}
+else if(s==='call'){const n=S.tick.filter(Boolean).length;if(n<3){save();S.tick[n]=1;draw()}else act('called')}
+else if(s==='hold'){draw();if($('b-sign').disabled&&!step.signed){$('sample').click();step.signed=1}else{step.signed=0;act('sign')}}
+else act({start:'begin',country:'deny',name:'same',review:'approve',draft:'send',resend:'resend',kra:S.held?'accept':S.late?'holdit':'pass'}[s]);
+return true};
+const loop=()=>{if(!playing)return;if(!step()){playing=0;S.tab='T';draw();return}timer=setTimeout(loop,{kra:3600,hold:2600,draft:4200,ready:2500}[S.st]||1500)};
+$('demo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='play'){if(playing){stop();return}if(S.st==='ready'||S.st==='closed')load(S.story);playing=1;step.signed=0;draw();timer=setTimeout(loop,500);return}
+if(b.id==='sample'){return}
+stop();
+if(b.dataset.a)act(b.dataset.a,b.dataset.x);
+else if(b.dataset.story)load(b.dataset.story);
+else if(b.dataset.c){S.sel=+b.dataset.c;draw()}
+else if(b.id==='jump'){S.tab=b.dataset.t;draw()}
+else if(b.id==='back'&&H.length){clearTimeout(scanT);const t=S.tab;S=JSON.parse(H.pop());S.tab=t;draw()}
+else if(b.id==='reset')load(S.story);
+else if(b.id==='tabC'||b.id==='tabT'){S.tab=b.id.slice(3);draw()}});
+$('demo').addEventListener('change',e=>{const t=e.target;stop();
+if(t.id==='country')S.c=t.value;else if(t.name==='route')S.route=t.value;else if(t.id==='vpn'){S.vpn=t.checked;S.chk='';S.slot=null}else if(t.name==='slot')S.slot=+t.value;else if(t.name==='tick')S.tick[+t.value]=t.checked?1:0;else return;draw()});
+$('demo').addEventListener('input',e=>{if(e.target.id==='msg'){stop();S.msg=e.target.value;$('b-send').disabled=!S.msg.trim()}});
+draw();
+}
+</script></body></html>
